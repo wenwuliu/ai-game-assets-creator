@@ -16,7 +16,7 @@ import {
   Col,
   Typography
 } from 'antd';
-import { SaveOutlined, TestConnectionOutlined, ReloadOutlined } from '@ant-design/icons';
+import { SaveOutlined, ApiOutlined, ReloadOutlined } from '@ant-design/icons';
 import { settingsAPI } from '../services/api';
 
 const { Option } = Select;
@@ -62,7 +62,7 @@ const Settings: React.FC = () => {
     try {
       setLoading(true);
       const data = await settingsAPI.getConfig();
-      setConfig(data);
+      setConfig(data as ConfigData);
       
       // 设置表单初始值
       volcengineForm.setFieldsValue(data.volcengine);
@@ -136,7 +136,7 @@ const Settings: React.FC = () => {
         extra={
           <Space>
             <Button 
-              icon={<TestConnectionOutlined />} 
+              icon={<ApiOutlined />} 
               loading={testing}
               onClick={handleTestConnection}
             >

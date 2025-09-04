@@ -138,37 +138,37 @@ export const settingsAPI = {
   // 获取系统配置
   getConfig: async () => {
     const response = await api.get('/settings');
-    return response;
+    return response.data;
   },
   
   // 更新火山引擎配置
   updateVolcengineConfig: async (config: any) => {
     const response = await api.post('/settings/volcengine', config);
-    return response;
+    return response.data;
   },
   
   // 测试火山引擎配置
   testVolcengineConfig: async (config: any) => {
     const response = await api.post('/settings/volcengine/test', config);
-    return response;
+    return response.data;
   },
   
   // 更新系统配置
   updateSystemConfig: async (config: any) => {
     const response = await api.post('/settings/system', config);
-    return response;
+    return response.data;
   },
   
   // 获取火山引擎支持的模型
   getVolcengineModels: async () => {
     const response = await api.get('/settings/volcengine/models');
-    return response;
+    return response.data;
   },
   
   // 检查火山引擎健康状态
   checkVolcengineHealth: async () => {
     const response = await api.get('/settings/health/volcengine');
-    return response;
+    return response.data;
   },
 };
 
