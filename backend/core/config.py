@@ -21,6 +21,19 @@ class Settings(BaseSettings):
     OUTPUT_DIR: str = "outputs"
     TEMP_DIR: str = "temp"
     
+    # 火山引擎API配置
+    VOLCENGINE_ACCESS_KEY: str = ""
+    VOLCENGINE_SECRET_KEY: str = ""
+    VOLCENGINE_REGION: str = "cn-north-1"
+    
+    # 火山引擎图片生成配置
+    VOLCENGINE_IMAGE_API_URL: str = "https://open.volcengineapi.com"
+    VOLCENGINE_IMAGE_MODEL: str = "volcengine_image_generation_v1"
+    
+    # 火山引擎视频生成配置
+    VOLCENGINE_VIDEO_API_URL: str = "https://open.volcengineapi.com"
+    VOLCENGINE_VIDEO_MODEL: str = "volcengine_video_generation_v1"
+    
     # AI服务配置 (待集成)
     # STABLE_DIFFUSION_URL: str = "http://localhost:7860"  # 本地SD服务
     # VIDEO_GENERATION_URL: str = "http://localhost:7861"  # 视频生成服务

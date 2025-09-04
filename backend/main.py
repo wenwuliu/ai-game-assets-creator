@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 import uvicorn
 from pathlib import Path
 
-from routers import character_router, sprite_router
+from routers import character_router, sprite_router, settings_router
 from core.config import settings
 from core.database import init_db
 
@@ -29,6 +29,7 @@ app.mount("/static", StaticFiles(directory="static"), name="static")
 # 注册路由
 app.include_router(character_router.router, prefix="/api/characters", tags=["characters"])
 app.include_router(sprite_router.router, prefix="/api/sprites", tags=["sprites"])
+app.include_router(settings_router.router, prefix="/api/settings", tags=["settings"])
 
 @app.on_event("startup")
 async def startup_event():
